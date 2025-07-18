@@ -1,8 +1,7 @@
 # External Application hacks
 ### Attach to thunderbird by @stefonarch
 ```
-#!/bin/bash                                                                                                                       
-                                                                                                                                  
+#!/bin/bash                                                                                                                                                                                                                                                      
 # Resize parameters
 WIDTH=1200
 #HEIGHT=600
@@ -16,7 +15,7 @@ for img in "$@"; do
     magick "$img" -resize "${WIDTH}" "$out"
     attachment_args+=("$out")
 done
-
+attachment_list=$(IFS=,; echo "${attachments[*]}")
 thunderbird -compose "subject='Pictures',attachment='$(IFS=,; echo "${attachment_args[*]:1}")'"
 ```
 
