@@ -31,6 +31,22 @@ notify-send -u low -t 2000 "[url=$IMAGE][img]$THUMB[/img][/url]"
 printf "[url=$IMAGE][img]$THUMB[/img][/url]" | xsel -ib
 ```
 
+### GPS
+`gps %lat %lon`
+```
+#!/bin/bash
+if (($# == 2)) && [[ "$1" =~ ^[+-]?[0-9]+([.][0-9]+)?$ ]] && [[ "$2" =~ ^[+-]?[0-9]+([.][0-9]+)?$ ]]; then
+    read TEXT < <(curl -s "https://nominatim.openstreetmap.org/reverse?lat=${1}&lon=${2}&format=json" | jq ".display_name" -r)
+else
+    QUERY="$*"
+    read TEXT < <(curl -sL 'https://nominatim.openstreetmap.org/search?q='"${QUERY// /%20}"'&format=json' | jq '.[0].display_name, .[0].lon, .[0].lat' -r)
+fi
+
+V="N"; [[ "$1" = "-"* ]] && V="S"
+H="E"; [[ "$2" = "-"* ]] && H="W"
+read GPS < <(LC_ALL=C printf "%.3f°%s, %.3f°%s" ${1#-} ${V} ${2#-} ${H})
+notify-send "$GPS" "$TEXT"
+```
 # Wallpaper commands
 * feh --bg-fill
 * pcmanfm-qt --set-wallpaper
