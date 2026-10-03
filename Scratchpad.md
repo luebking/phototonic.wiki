@@ -1,6 +1,6 @@
 # External Application hacks
 ### Attach to thunderbird by @stefonarch
-```
+```bash
 #!/bin/bash                                                                                                                                                                                                                                                      
 # Resize parameters
 WIDTH=1200
@@ -21,7 +21,7 @@ thunderbird -compose "subject='Pictures',attachment='$(IFS=,; echo "${attachment
 
 ### Imgur upload (wonky, imgur quotas a lot)
 `imgur.sh %tf %f`
-```
+```bash
 #!/bin/bash
 notify-send -u low -t 2000 "Uploading $1"
 THUMB="$(curl -X POST "https://api.imgur.com/3/upload" -F "image=@\"$1\"" | jq ".data.link" -r)"
@@ -33,7 +33,7 @@ printf "[url=$IMAGE][img]$THUMB[/img][/url]" | xsel -ib
 
 ### GPS
 `gps %lat %lon`
-```
+```bash
 #!/bin/bash
 if (($# == 2)) && [[ "$1" =~ ^[+-]?[0-9]+([.][0-9]+)?$ ]] && [[ "$2" =~ ^[+-]?[0-9]+([.][0-9]+)?$ ]]; then
     read TEXT < <(curl -s "https://nominatim.openstreetmap.org/reverse?lat=${1}&lon=${2}&format=json" | jq ".display_name" -r)
@@ -46,6 +46,12 @@ V="N"; [[ "$1" = "-"* ]] && V="S"
 H="E"; [[ "$2" = "-"* ]] && H="W"
 read GPS < <(LC_ALL=C printf "%.3f°%s, %.3f°%s" ${1#-} ${V} ${2#-} ${H})
 notify-send "$GPS" "$TEXT"
+```
+# phototonic -f
+```bash
+#!/bin/bash
+# get a random, non-bright and warm image from  /usr/share/wallpapers
+phototonic -f '/!bright warm' /usr/share/wallpapers | shuf | head -n1
 ```
 # Wallpaper commands
 * feh --bg-fill
